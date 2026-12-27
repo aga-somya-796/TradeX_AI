@@ -1,0 +1,95 @@
+{
+  "symbol": "TSLA",
+  "interval": "1wk",
+  "weights": {
+    "xgboost": 0.95,
+    "lstm": 0.05,
+    "optimization_note": "Validation MSE minimization: optimal w_xgb=0.9500, w_lstm=0.0500 (unconstrained=1.0409). Test set was strictly excluded from optimization."
+  },
+  "sample_count": 371,
+  "test_metrics": {
+    "xgboost": {
+      "close_rmse": 46.576825,
+      "close_mae": 34.973427,
+      "close_r2": 0.0025,
+      "return_rmse": 0.030841,
+      "return_mae": 0.0236,
+      "return_mse": 0.000951,
+      "return_r2": -0.0485,
+      "directional_accuracy_pct": 51.21,
+      "classification_accuracy": 0.3181,
+      "macro_f1": 0.2536,
+      "weighted_f1": 0.281
+    },
+    "lstm": {
+      "close_rmse": 71.329818,
+      "close_mae": 59.486056,
+      "close_r2": -1.3394,
+      "return_rmse": 0.045118,
+      "return_mae": 0.037638,
+      "return_mse": 0.002036,
+      "return_r2": -1.244,
+      "directional_accuracy_pct": 48.79,
+      "classification_accuracy": 0.4286,
+      "macro_f1": 0.2,
+      "weighted_f1": 0.2571
+    },
+    "hybrid_ensemble": {
+      "close_rmse": 47.666237,
+      "close_mae": 35.878489,
+      "close_r2": -0.0447,
+      "return_rmse": 0.031134,
+      "return_mae": 0.023826,
+      "return_mse": 0.000969,
+      "return_r2": -0.0685,
+      "directional_accuracy_pct": 50.67,
+      "classification_accuracy": 0.3477,
+      "macro_f1": 0.2616,
+      "weighted_f1": 0.2829,
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            5,
+            57,
+            98
+          ],
+          [
+            1,
+            16,
+            35
+          ],
+          [
+            4,
+            47,
+            108
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      }
+    },
+    "naive_baseline": {
+      "close_rmse": 387.028537,
+      "close_mae": 384.222426,
+      "return_rmse": 0.030145,
+      "return_mae": 0.022924,
+      "return_mse": 0.000909,
+      "return_r2": -0.0017,
+      "directional_accuracy_pct": 0.0,
+      "classification_accuracy": 0.1402,
+      "macro_f1": 0.082,
+      "weighted_f1": 0.0345,
+      "definition": "Persistence model (P_{t+1}=P_t, R_{t+1}=0.0). Always predicts NEUTRAL."
+    }
+  },
+  "performance_assessment": {
+    "summary": "Hybrid Ensemble test evaluation: Return RMSE=0.031134, Directional Acc=50.67%. Note: Standalone XGBoost achieved lower Return RMSE (0.030841) and higher Directional Accuracy (51.21%) on this test set.",
+    "hybrid_beats_xgb_rmse": false,
+    "hybrid_beats_lstm_rmse": true,
+    "hybrid_beats_naive_rmse": false
+  }
+}

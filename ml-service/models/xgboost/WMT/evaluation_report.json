@@ -1,0 +1,439 @@
+{
+  "symbol": "WMT",
+  "report_version": "2.0",
+  "model_version": "1.0.0",
+  "preprocessing_version": "6.0",
+  "training_start_time": "2026-11-02T09:32:49.194680+00:00",
+  "training_end_time": "2026-11-02T09:32:49.993862+00:00",
+  "training_duration_seconds": 0.8,
+  "device_used": "cuda",
+  "gpu_details": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "date_ranges": {
+    "train": "2017-01-11 to 2023-11-15",
+    "val": "2023-11-16 to 2025-05-08",
+    "test": "2025-05-09 to 2026-10-29",
+    "inference": "2026-10-30"
+  },
+  "sample_counts": {
+    "train": 1724,
+    "val": 369,
+    "test": 371,
+    "total": 2464
+  },
+  "n_features": 30,
+  "feature_names": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume",
+    "SMA_5",
+    "SMA_10",
+    "SMA_20",
+    "SMA_50",
+    "EMA_12",
+    "EMA_26",
+    "RSI_14",
+    "MACD_Line",
+    "MACD_Signal",
+    "MACD_Histogram",
+    "Return_1P",
+    "Return_5P",
+    "Return_10P",
+    "Volatility_10",
+    "HL_Range",
+    "OC_Change",
+    "Volume_Change_Pct",
+    "Close_Lag_1",
+    "Close_Lag_2",
+    "Close_Lag_3",
+    "Close_Lag_5",
+    "Volume_Lag_1",
+    "Return_Lag_1",
+    "Return_Lag_2",
+    "Return_Lag_3"
+  ],
+  "models": {
+    "close_model": {
+      "target": "Next_Period_Close",
+      "units": "USD ($)",
+      "model_type": "XGBoost Regressor",
+      "train_metrics": {
+        "sample_count": 1724,
+        "mae": 0.249801,
+        "mse": 0.121585,
+        "rmse": 0.34869,
+        "r2_score": 0.9986,
+        "r2_interpretation": "Positive explained variance"
+      },
+      "validation_metrics": {
+        "sample_count": 369,
+        "mae": 20.151763,
+        "mse": 639.097592,
+        "rmse": 25.28038,
+        "r2_score": -1.5881,
+        "r2_interpretation": "Negative R\u00b2 \u2014 out-of-sample predictions more volatile than historical mean"
+      },
+      "test_metrics": {
+        "sample_count": 371,
+        "mae": 57.425008,
+        "mse": 3418.766775,
+        "rmse": 58.470221,
+        "r2_score": -27.6249,
+        "r2_interpretation": "Negative R\u00b2 \u2014 out-of-sample predictions more volatile than historical mean"
+      },
+      "top_10_features": [
+        {
+          "feature": "Close",
+          "importance": 34.87,
+          "rank": 1
+        },
+        {
+          "feature": "SMA_5",
+          "importance": 19.0,
+          "rank": 2
+        },
+        {
+          "feature": "High",
+          "importance": 17.19,
+          "rank": 3
+        },
+        {
+          "feature": "Low",
+          "importance": 9.23,
+          "rank": 4
+        },
+        {
+          "feature": "Close_Lag_1",
+          "importance": 8.06,
+          "rank": 5
+        },
+        {
+          "feature": "Open",
+          "importance": 7.01,
+          "rank": 6
+        },
+        {
+          "feature": "SMA_50",
+          "importance": 1.54,
+          "rank": 7
+        },
+        {
+          "feature": "Close_Lag_2",
+          "importance": 1.14,
+          "rank": 8
+        },
+        {
+          "feature": "Close_Lag_5",
+          "importance": 0.68,
+          "rank": 9
+        },
+        {
+          "feature": "SMA_10",
+          "importance": 0.48,
+          "rank": 10
+        }
+      ]
+    },
+    "return_model": {
+      "target": "Next_Period_Return",
+      "units": "Decimal (0.01 = 1 %)",
+      "model_type": "XGBoost Regressor",
+      "train_metrics": {
+        "sample_count": 1724,
+        "mae": 0.008857,
+        "mse": 0.000191,
+        "rmse": 0.013821,
+        "r2_score": 0.0039,
+        "r2_interpretation": "Positive explained variance",
+        "directional_accuracy_pct": 53.83,
+        "correct_directional_predictions": 928,
+        "total_directional_predictions": 1724
+      },
+      "validation_metrics": {
+        "sample_count": 369,
+        "mae": 0.009458,
+        "mse": 0.000192,
+        "rmse": 0.013854,
+        "r2_score": -0.0096,
+        "r2_interpretation": "Negative R\u00b2 \u2014 out-of-sample predictions more volatile than historical mean",
+        "directional_accuracy_pct": 55.83,
+        "correct_directional_predictions": 206,
+        "total_directional_predictions": 369
+      },
+      "test_metrics": {
+        "sample_count": 371,
+        "mae": 0.010808,
+        "mse": 0.00023,
+        "rmse": 0.015174,
+        "r2_score": -0.0009,
+        "r2_interpretation": "Negative R\u00b2 \u2014 out-of-sample predictions more volatile than historical mean",
+        "directional_accuracy_pct": 49.6,
+        "correct_directional_predictions": 184,
+        "total_directional_predictions": 371
+      },
+      "top_10_features": [
+        {
+          "feature": "Volume",
+          "importance": 7.0,
+          "rank": 1
+        },
+        {
+          "feature": "MACD_Histogram",
+          "importance": 6.94,
+          "rank": 2
+        },
+        {
+          "feature": "SMA_10",
+          "importance": 5.75,
+          "rank": 3
+        },
+        {
+          "feature": "High",
+          "importance": 5.59,
+          "rank": 4
+        },
+        {
+          "feature": "Return_5P",
+          "importance": 4.88,
+          "rank": 5
+        },
+        {
+          "feature": "Volatility_10",
+          "importance": 4.44,
+          "rank": 6
+        },
+        {
+          "feature": "Return_1P",
+          "importance": 4.27,
+          "rank": 7
+        },
+        {
+          "feature": "Return_Lag_1",
+          "importance": 4.01,
+          "rank": 8
+        },
+        {
+          "feature": "HL_Range",
+          "importance": 4.0,
+          "rank": 9
+        },
+        {
+          "feature": "MACD_Line",
+          "importance": 3.96,
+          "rank": 10
+        }
+      ]
+    }
+  },
+  "direction_classification": {
+    "note": "Derived from Next_Period_Return regression predictions. BULLISH > +0.5%, BEARISH < -0.5%, NEUTRAL in between.",
+    "train": {
+      "note": "Classification metrics derived from Next_Period_Return regression predictions using \u00b10.5% thresholds. NOT regression accuracy metrics.",
+      "thresholds": {
+        "bullish": "> +0.5 % (> 0.005)",
+        "bearish": "< -0.5 % (< -0.005)",
+        "neutral": "between -0.5 % and +0.5 %"
+      },
+      "total_samples": 1724,
+      "accuracy": 0.4113,
+      "macro_precision": 0.1371,
+      "macro_recall": 0.3333,
+      "macro_f1": 0.1943,
+      "weighted_precision": 0.1691,
+      "weighted_recall": 0.4113,
+      "weighted_f1": 0.2397,
+      "per_class": {
+        "BULLISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 556
+        },
+        "NEUTRAL": {
+          "precision": 0.4113,
+          "recall": 1.0,
+          "f1_score": 0.5828,
+          "support": 709
+        },
+        "BEARISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 459
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            0,
+            556,
+            0
+          ],
+          [
+            0,
+            709,
+            0
+          ],
+          [
+            0,
+            459,
+            0
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      },
+      "actual_class_distribution": {
+        "BEARISH": 459,
+        "BULLISH": 556,
+        "NEUTRAL": 709
+      },
+      "predicted_class_distribution": {
+        "NEUTRAL": 1724
+      }
+    },
+    "val": {
+      "note": "Classification metrics derived from Next_Period_Return regression predictions using \u00b10.5% thresholds. NOT regression accuracy metrics.",
+      "thresholds": {
+        "bullish": "> +0.5 % (> 0.005)",
+        "bearish": "< -0.5 % (< -0.005)",
+        "neutral": "between -0.5 % and +0.5 %"
+      },
+      "total_samples": 369,
+      "accuracy": 0.3577,
+      "macro_precision": 0.1192,
+      "macro_recall": 0.3333,
+      "macro_f1": 0.1756,
+      "weighted_precision": 0.128,
+      "weighted_recall": 0.3577,
+      "weighted_f1": 0.1885,
+      "per_class": {
+        "BULLISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 143
+        },
+        "NEUTRAL": {
+          "precision": 0.3577,
+          "recall": 1.0,
+          "f1_score": 0.5269,
+          "support": 132
+        },
+        "BEARISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 94
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            0,
+            143,
+            0
+          ],
+          [
+            0,
+            132,
+            0
+          ],
+          [
+            0,
+            94,
+            0
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      },
+      "actual_class_distribution": {
+        "NEUTRAL": 132,
+        "BEARISH": 94,
+        "BULLISH": 143
+      },
+      "predicted_class_distribution": {
+        "NEUTRAL": 369
+      }
+    },
+    "test": {
+      "note": "Classification metrics derived from Next_Period_Return regression predictions using \u00b10.5% thresholds. NOT regression accuracy metrics.",
+      "thresholds": {
+        "bullish": "> +0.5 % (> 0.005)",
+        "bearish": "< -0.5 % (< -0.005)",
+        "neutral": "between -0.5 % and +0.5 %"
+      },
+      "total_samples": 371,
+      "accuracy": 0.3208,
+      "macro_precision": 0.1069,
+      "macro_recall": 0.3333,
+      "macro_f1": 0.1619,
+      "weighted_precision": 0.1029,
+      "weighted_recall": 0.3208,
+      "weighted_f1": 0.1558,
+      "per_class": {
+        "BULLISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 134
+        },
+        "NEUTRAL": {
+          "precision": 0.3208,
+          "recall": 1.0,
+          "f1_score": 0.4857,
+          "support": 119
+        },
+        "BEARISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 118
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            0,
+            134,
+            0
+          ],
+          [
+            0,
+            119,
+            0
+          ],
+          [
+            0,
+            118,
+            0
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      },
+      "actual_class_distribution": {
+        "NEUTRAL": 119,
+        "BEARISH": 118,
+        "BULLISH": 134
+      },
+      "predicted_class_distribution": {
+        "NEUTRAL": 371
+      }
+    }
+  }
+}

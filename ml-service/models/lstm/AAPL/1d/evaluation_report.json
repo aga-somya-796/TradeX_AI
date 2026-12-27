@@ -1,0 +1,366 @@
+{
+  "symbol": "AAPL",
+  "interval": "1d",
+  "report_version": "1.0",
+  "model_type": "PyTorch StockDualLSTM",
+  "model_version": "1.0.0",
+  "preprocessing_version": "6.0",
+  "training_start_time": "2026-11-02T07:13:37.109375+00:00",
+  "training_end_time": "2026-11-02T07:13:57.220054+00:00",
+  "training_duration_seconds": 16.9,
+  "device_used": "cpu",
+  "gpu_details": null,
+  "sample_counts": {
+    "train": 1705,
+    "val": 369,
+    "test": 371,
+    "total": 2445
+  },
+  "sequence_length": 20,
+  "n_features": 30,
+  "feature_names": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume",
+    "SMA_5",
+    "SMA_10",
+    "SMA_20",
+    "SMA_50",
+    "EMA_12",
+    "EMA_26",
+    "RSI_14",
+    "MACD_Line",
+    "MACD_Signal",
+    "MACD_Histogram",
+    "Return_1P",
+    "Return_5P",
+    "Return_10P",
+    "Volatility_10",
+    "HL_Range",
+    "OC_Change",
+    "Volume_Change_Pct",
+    "Close_Lag_1",
+    "Close_Lag_2",
+    "Close_Lag_3",
+    "Close_Lag_5",
+    "Volume_Lag_1",
+    "Return_Lag_1",
+    "Return_Lag_2",
+    "Return_Lag_3"
+  ],
+  "date_ranges": {
+    "train": "2017-01-11 to 2023-11-15",
+    "val": "2023-11-16 to 2025-05-08",
+    "test": "2025-05-09 to 2026-10-29",
+    "inference": "2026-10-30"
+  },
+  "models": {
+    "close_model": {
+      "target": "Next_Period_Close",
+      "units": "USD ($)",
+      "train_metrics": {
+        "sample_count": 1705,
+        "mae": 2.077531,
+        "mse": 8.933827,
+        "rmse": 2.988951,
+        "r2_score": 0.9967,
+        "r2_interpretation": "Positive explained variance"
+      },
+      "validation_metrics": {
+        "sample_count": 369,
+        "mae": 25.863694,
+        "mse": 1016.389024,
+        "rmse": 31.880857,
+        "r2_score": -0.744,
+        "r2_interpretation": "Negative R\u00b2 indicates out-of-sample predictions are more volatile than historical mean"
+      },
+      "test_metrics": {
+        "sample_count": 371,
+        "mae": 82.631003,
+        "mse": 8497.346457,
+        "rmse": 92.181053,
+        "r2_score": -3.8916,
+        "r2_interpretation": "Negative R\u00b2 indicates out-of-sample predictions are more volatile than historical mean"
+      }
+    },
+    "return_model": {
+      "target": "Next_Period_Return",
+      "units": "Percentage Decimal",
+      "train_metrics": {
+        "sample_count": 1705,
+        "mae": 0.016677,
+        "mse": 0.000497,
+        "rmse": 0.022297,
+        "r2_score": -0.3561,
+        "r2_interpretation": "Negative R\u00b2 indicates out-of-sample predictions are more volatile than historical mean"
+      },
+      "validation_metrics": {
+        "sample_count": 369,
+        "mae": 0.021835,
+        "mse": 0.000694,
+        "rmse": 0.026336,
+        "r2_score": -1.0448,
+        "r2_interpretation": "Negative R\u00b2 indicates out-of-sample predictions are more volatile than historical mean"
+      },
+      "test_metrics": {
+        "sample_count": 371,
+        "mae": 0.022101,
+        "mse": 0.000663,
+        "rmse": 0.025749,
+        "r2_score": -1.8408,
+        "r2_interpretation": "Negative R\u00b2 indicates out-of-sample predictions are more volatile than historical mean"
+      }
+    }
+  },
+  "direction_classification": {
+    "train": {
+      "note": "Classification metrics derived from Return predictions using \u00b10.5% thresholds. NOT regression accuracy.",
+      "sample_count": 1705,
+      "directional_accuracy_pct": 46.28,
+      "classification_accuracy": 0.3443,
+      "macro_precision": 0.2303,
+      "macro_recall": 0.3761,
+      "macro_f1": 0.2841,
+      "weighted_precision": 0.21,
+      "weighted_recall": 0.3443,
+      "weighted_f1": 0.2594,
+      "per_class": {
+        "BULLISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 668
+        },
+        "NEUTRAL": {
+          "precision": 0.3519,
+          "recall": 0.4881,
+          "f1_score": 0.4089,
+          "support": 506
+        },
+        "BEARISH": {
+          "precision": 0.339,
+          "recall": 0.6403,
+          "f1_score": 0.4433,
+          "support": 531
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            0,
+            264,
+            404
+          ],
+          [
+            0,
+            247,
+            259
+          ],
+          [
+            0,
+            191,
+            340
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      }
+    },
+    "val": {
+      "note": "Classification metrics derived from Return predictions using \u00b10.5% thresholds. NOT regression accuracy.",
+      "sample_count": 369,
+      "directional_accuracy_pct": 45.53,
+      "classification_accuracy": 0.3171,
+      "macro_precision": 0.1057,
+      "macro_recall": 0.3333,
+      "macro_f1": 0.1605,
+      "weighted_precision": 0.1005,
+      "weighted_recall": 0.3171,
+      "weighted_f1": 0.1527,
+      "per_class": {
+        "BULLISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 136
+        },
+        "NEUTRAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 116
+        },
+        "BEARISH": {
+          "precision": 0.3171,
+          "recall": 1.0,
+          "f1_score": 0.4815,
+          "support": 117
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            136
+          ],
+          [
+            0,
+            0,
+            116
+          ],
+          [
+            0,
+            0,
+            117
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      }
+    },
+    "test": {
+      "note": "Classification metrics derived from Return predictions using \u00b10.5% thresholds. NOT regression accuracy.",
+      "sample_count": 371,
+      "directional_accuracy_pct": 46.63,
+      "classification_accuracy": 0.2803,
+      "macro_precision": 0.0934,
+      "macro_recall": 0.3333,
+      "macro_f1": 0.146,
+      "weighted_precision": 0.0786,
+      "weighted_recall": 0.2803,
+      "weighted_f1": 0.1228,
+      "per_class": {
+        "BULLISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 134
+        },
+        "NEUTRAL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 133
+        },
+        "BEARISH": {
+          "precision": 0.2803,
+          "recall": 1.0,
+          "f1_score": 0.4379,
+          "support": 104
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            134
+          ],
+          [
+            0,
+            0,
+            133
+          ],
+          [
+            0,
+            0,
+            104
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      }
+    }
+  },
+  "naive_baseline_test": {
+    "description": "Naive Baseline: Next_Close = Reference_Close, Next_Return = 0.0",
+    "close_metrics": {
+      "sample_count": 371,
+      "mae": 268.054978,
+      "mse": 73569.880576,
+      "rmse": 271.237683,
+      "r2_score": -41.3512,
+      "r2_interpretation": "Negative R\u00b2 indicates out-of-sample predictions are more volatile than historical mean"
+    },
+    "return_metrics": {
+      "sample_count": 371,
+      "mae": 0.010899,
+      "mse": 0.000236,
+      "rmse": 0.015363,
+      "r2_score": -0.0113,
+      "r2_interpretation": "Negative R\u00b2 indicates out-of-sample predictions are more volatile than historical mean"
+    },
+    "direction_metrics": {
+      "note": "Classification metrics derived from Return predictions using \u00b10.5% thresholds. NOT regression accuracy.",
+      "sample_count": 371,
+      "directional_accuracy_pct": 0.0,
+      "classification_accuracy": 0.3585,
+      "macro_precision": 0.1195,
+      "macro_recall": 0.3333,
+      "macro_f1": 0.1759,
+      "weighted_precision": 0.1285,
+      "weighted_recall": 0.3585,
+      "weighted_f1": 0.1892,
+      "per_class": {
+        "BULLISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 134
+        },
+        "NEUTRAL": {
+          "precision": 0.3585,
+          "recall": 1.0,
+          "f1_score": 0.5278,
+          "support": 133
+        },
+        "BEARISH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 104
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            0,
+            134,
+            0
+          ],
+          [
+            0,
+            133,
+            0
+          ],
+          [
+            0,
+            104,
+            0
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Python Virtual Environments & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+ml-service/.venv/
+ai-assistant/.venv/
+
+# Local Database files
+backend/data/
+*.log
+
+# Machine Learning / AI Weights & Large Files
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.joblib
+*.pkl
+ml-service/models/*.pt
+ml-service/models/*.pkl
+ml-service/models/*.joblib
+ml-service/data/*.csv
+ml-service/data/*.parquet
+ai-assistant/model/*
+!ai-assistant/model/.gitkeep
+
+# Testing & Coverage
+coverage/
+*.lcov
+.nyc_output
+.pytest_cache/
+
+# Production Builds
+dist/
+build/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+frontend/.env
+ml-service/.env
+ai-assistant/.env
+
+# IDE & OS Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+

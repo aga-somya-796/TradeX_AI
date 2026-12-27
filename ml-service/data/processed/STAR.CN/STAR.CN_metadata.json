@@ -1,0 +1,63 @@
+{
+  "symbol": "STAR.CN",
+  "feature_columns": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume",
+    "SMA_5",
+    "SMA_10",
+    "SMA_20",
+    "SMA_50",
+    "EMA_12",
+    "EMA_26",
+    "RSI_14",
+    "MACD_Line",
+    "MACD_Signal",
+    "MACD_Histogram",
+    "Return_1P",
+    "Return_5P",
+    "Return_10P",
+    "Volatility_10",
+    "HL_Range",
+    "OC_Change",
+    "Volume_Change_Pct",
+    "Close_Lag_1",
+    "Close_Lag_2",
+    "Close_Lag_3",
+    "Close_Lag_5",
+    "Volume_Lag_1",
+    "Return_Lag_1",
+    "Return_Lag_2",
+    "Return_Lag_3"
+  ],
+  "n_features": 30,
+  "total_rows": 119,
+  "train_rows": 83,
+  "val_rows": 17,
+  "test_rows": 19,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "scaler_type": "MinMaxScaler",
+  "date_start": "2023-03-02",
+  "date_end": "2026-08-20",
+  "quality_report": {
+    "symbol": "STAR.CN",
+    "raw_rows": 1011,
+    "issues": [
+      "Removed 842 rows with non-positive OHLCV values."
+    ],
+    "cleaned_rows": 169,
+    "removed_rows": 842,
+    "date_start": "2022-10-21",
+    "date_end": "2026-10-26",
+    "quality_status": "CLEANED"
+  },
+  "targets": [
+    "Next_Period_Close",
+    "Next_Period_Return"
+  ],
+  "status": "ready"
+}

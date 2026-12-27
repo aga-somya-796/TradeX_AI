@@ -1,0 +1,95 @@
+{
+  "symbol": "MSFT",
+  "interval": "1d",
+  "weights": {
+    "xgboost": 0.95,
+    "lstm": 0.05,
+    "optimization_note": "Validation MSE minimization: optimal w_xgb=0.9500, w_lstm=0.0500 (unconstrained=0.9855). Test set was strictly excluded from optimization."
+  },
+  "sample_count": 371,
+  "test_metrics": {
+    "xgboost": {
+      "close_rmse": 121.562994,
+      "close_mae": 111.182036,
+      "close_r2": -4.7705,
+      "return_rmse": 0.018572,
+      "return_mae": 0.012244,
+      "return_mse": 0.000345,
+      "return_r2": -0.0751,
+      "directional_accuracy_pct": 49.87,
+      "classification_accuracy": 0.3288,
+      "macro_f1": 0.2163,
+      "weighted_f1": 0.2109
+    },
+    "lstm": {
+      "close_rmse": 144.518825,
+      "close_mae": 135.490319,
+      "close_r2": -7.1557,
+      "return_rmse": 0.03003,
+      "return_mae": 0.025407,
+      "return_mse": 0.000902,
+      "return_r2": -1.8108,
+      "directional_accuracy_pct": 47.98,
+      "classification_accuracy": 0.3261,
+      "macro_f1": 0.164,
+      "weighted_f1": 0.1604
+    },
+    "hybrid_ensemble": {
+      "close_rmse": 122.696606,
+      "close_mae": 112.397454,
+      "close_r2": -4.8787,
+      "return_rmse": 0.018522,
+      "return_mae": 0.01222,
+      "return_mse": 0.000343,
+      "return_r2": -0.0693,
+      "directional_accuracy_pct": 47.98,
+      "classification_accuracy": 0.3288,
+      "macro_f1": 0.2073,
+      "weighted_f1": 0.201,
+      "confusion_matrix": {
+        "labels": [
+          "BULLISH",
+          "NEUTRAL",
+          "BEARISH"
+        ],
+        "matrix": [
+          [
+            8,
+            121,
+            4
+          ],
+          [
+            3,
+            112,
+            2
+          ],
+          [
+            7,
+            112,
+            2
+          ]
+        ],
+        "description": "Rows = Actual direction, Columns = Predicted direction"
+      }
+    },
+    "naive_baseline": {
+      "close_rmse": 463.919994,
+      "close_mae": 461.169572,
+      "return_rmse": 0.017924,
+      "return_mae": 0.011949,
+      "return_mse": 0.000321,
+      "return_r2": -0.0013,
+      "directional_accuracy_pct": 0.0,
+      "classification_accuracy": 0.3154,
+      "macro_f1": 0.1598,
+      "weighted_f1": 0.1512,
+      "definition": "Persistence model (P_{t+1}=P_t, R_{t+1}=0.0). Always predicts NEUTRAL."
+    }
+  },
+  "performance_assessment": {
+    "summary": "Hybrid Ensemble test evaluation: Return RMSE=0.018522, Directional Acc=47.98%. ",
+    "hybrid_beats_xgb_rmse": true,
+    "hybrid_beats_lstm_rmse": true,
+    "hybrid_beats_naive_rmse": false
+  }
+}

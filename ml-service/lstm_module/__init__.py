@@ -1,0 +1,27 @@
+"""
+TradeX AI - PyTorch LSTM Module Package
+Part 8: Deep Learning Stock Price & Return Forecasting
+"""
+
+from lstm_module.config import (
+    DEFAULT_SEQUENCE_LENGTH,
+    DEFAULT_HIDDEN_DIM_1,
+    DEFAULT_HIDDEN_DIM_2,
+    DEFAULT_DROPOUT,
+    BULLISH_THRESHOLD,
+    BEARISH_THRESHOLD,
+    DIRECTION_CLASSES,
+    MODEL_VERSION,
+)
+
+__all__ = [
+    "DEFAULT_SEQUENCE_LENGTH",
+    "DEFAULT_HIDDEN_DIM_1",
+    "DEFAULT_HIDDEN_DIM_2",
+    "DEFAULT_DROPOUT",
+    "BULLISH_THRESHOLD",
+    "BEARISH_THRESHOLD",
+    "DIRECTION_CLASSES",
+    "MODEL_VERSION",
+]
+

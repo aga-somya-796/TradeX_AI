@@ -1,0 +1,29 @@
+{
+  "symbol": "STAR.CN",
+  "source": "Yahoo Finance",
+  "requested_years": 10,
+  "requested_period": "10y",
+  "interval": "1d",
+  "data_frequency": "DAILY",
+  "auto_adjust": true,
+  "price_adjustment_notes": "OHLC prices are adjusted prices when auto_adjust=True.",
+  "actual_first_date": "2022-10-21",
+  "actual_last_date": "2026-10-30",
+  "actual_coverage_years": 4.02,
+  "number_of_records": 1011,
+  "columns": [
+    "Date",
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume"
+  ],
+  "validation_status": "PARTIAL_COVERAGE",
+  "status": "partial",
+  "warnings": [
+    "Requested 10 years but received 4.02 years."
+  ],
+  "download_timestamp": "2026-11-02T10:13:21.535123+00:00",
+  "csv_file": "STAR.CN_1d.csv"
+}

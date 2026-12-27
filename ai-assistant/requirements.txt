@@ -1,0 +1,16 @@
+# TradeX AI - AI Investment Assistant Service Dependencies
+# Dedicated environment for Qwen2.5-3B-Instruct inference and serving.
+# NOTE: Model weights and large dependencies (e.g. transformers, peft, torch-cuda) will be integrated in Part 9.
+
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+requests>=2.32.0
+
+# Future dependencies for Part 9:
+# transformers>=4.40.0
+# peft>=0.11.0
+# accelerate>=0.30.0
+# bitsandbytes>=0.43.0
+

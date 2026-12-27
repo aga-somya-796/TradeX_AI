@@ -1,0 +1,94 @@
+{
+  "symbol": "MSFT",
+  "model_type": "XGBoost Regressor (Dual Close & Return)",
+  "model_version": "1.0.0",
+  "training_timestamp": "2026-11-02T10:15:01.700708+00:00",
+  "training_start_time": "2026-11-02T10:15:00.423940+00:00",
+  "training_end_time": "2026-11-02T10:15:01.553449+00:00",
+  "training_duration_seconds": 1.13,
+  "xgboost_version": "3.2.0",
+  "actual_training_device": "cuda",
+  "gpu_details": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "feature_columns": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume",
+    "SMA_5",
+    "SMA_10",
+    "SMA_20",
+    "SMA_50",
+    "EMA_12",
+    "EMA_26",
+    "RSI_14",
+    "MACD_Line",
+    "MACD_Signal",
+    "MACD_Histogram",
+    "Return_1P",
+    "Return_5P",
+    "Return_10P",
+    "Volatility_10",
+    "HL_Range",
+    "OC_Change",
+    "Volume_Change_Pct",
+    "Close_Lag_1",
+    "Close_Lag_2",
+    "Close_Lag_3",
+    "Close_Lag_5",
+    "Volume_Lag_1",
+    "Return_Lag_1",
+    "Return_Lag_2",
+    "Return_Lag_3"
+  ],
+  "n_features": 30,
+  "target_columns": [
+    "Next_Period_Close",
+    "Next_Period_Return"
+  ],
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 4,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "objective": "reg:squarederror",
+    "eval_metric": "rmse",
+    "random_state": 42,
+    "early_stopping_rounds": 25
+  },
+  "row_counts": {
+    "train": 1724,
+    "val": 369,
+    "test": 371,
+    "inference": 1
+  },
+  "date_ranges": {
+    "train": "2017-01-11 to 2023-11-15",
+    "val": "2023-11-16 to 2025-05-08",
+    "test": "2025-05-09 to 2026-10-29",
+    "inference": "2026-10-30"
+  },
+  "sample_counts": {
+    "train": 1724,
+    "val": 369,
+    "test": 371
+  },
+  "validation_metrics": {
+    "close_rmse": 57.94188,
+    "close_r2": -5.5559,
+    "return_rmse": 0.014827,
+    "return_dir_acc_pct": 52.3,
+    "cls_accuracy": 0.3469,
+    "cls_macro_f1": 0.1808
+  },
+  "test_metrics": {
+    "close_rmse": 121.563022,
+    "close_r2": -4.7705,
+    "return_rmse": 0.018572,
+    "return_dir_acc_pct": 49.87,
+    "cls_accuracy": 0.3288,
+    "cls_macro_f1": 0.2163
+  },
+  "status": "ready"
+}

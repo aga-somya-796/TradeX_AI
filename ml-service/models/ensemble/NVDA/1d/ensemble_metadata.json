@@ -1,0 +1,20 @@
+{
+  "symbol": "NVDA",
+  "interval": "1d",
+  "weights": {
+    "xgboost": 0.95,
+    "lstm": 0.05
+  },
+  "bounds": [
+    0.05,
+    0.95
+  ],
+  "optimization_metric": "Validation Return MSE Minimization (Test set excluded)",
+  "validation_sample_count": 369,
+  "calculated_at": "2026-11-01T15:25:06.184518+00:00",
+  "training_data_version": "6.0",
+  "model_version": "1.0.0",
+  "xgb_model_id": "XGBoost_NVDA",
+  "lstm_model_id": "PyTorch_DualLSTM_NVDA_1d",
+  "optimization_note": "Validation MSE minimization: optimal w_xgb=0.9500, w_lstm=0.0500 (unconstrained=0.9576). Test set was strictly excluded from optimization."
+}

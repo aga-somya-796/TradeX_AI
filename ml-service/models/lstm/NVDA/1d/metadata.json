@@ -1,0 +1,122 @@
+{
+  "symbol": "NVDA",
+  "interval": "1d",
+  "model_type": "PyTorch StockDualLSTM",
+  "model_version": "1.0.0",
+  "training_timestamp": "2026-11-01T15:10:49.492582+00:00",
+  "training_start_time": "2026-11-01T15:10:32.191279+00:00",
+  "training_end_time": "2026-11-01T15:10:49.492582+00:00",
+  "training_duration_seconds": 17.26,
+  "torch_version": "2.15.0+cpu",
+  "actual_training_device": "cpu",
+  "gpu_details": null,
+  "sequence_length": 20,
+  "feature_columns": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume",
+    "SMA_5",
+    "SMA_10",
+    "SMA_20",
+    "SMA_50",
+    "EMA_12",
+    "EMA_26",
+    "RSI_14",
+    "MACD_Line",
+    "MACD_Signal",
+    "MACD_Histogram",
+    "Return_1P",
+    "Return_5P",
+    "Return_10P",
+    "Volatility_10",
+    "HL_Range",
+    "OC_Change",
+    "Volume_Change_Pct",
+    "Close_Lag_1",
+    "Close_Lag_2",
+    "Close_Lag_3",
+    "Close_Lag_5",
+    "Volume_Lag_1",
+    "Return_Lag_1",
+    "Return_Lag_2",
+    "Return_Lag_3"
+  ],
+  "n_features": 30,
+  "target_columns": [
+    "Next_Period_Close",
+    "Next_Period_Return"
+  ],
+  "model_architecture": {
+    "model_type": "StockDualLSTM",
+    "input_dim": 30,
+    "hidden_dim_1": 64,
+    "hidden_dim_2": 32,
+    "fc_dim": 32,
+    "dropout": 0.2
+  },
+  "hyperparameters": {
+    "epochs": 35,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "patience": 10,
+    "close_normalization_std": 11.3130521774292
+  },
+  "best_epoch": 32,
+  "best_val_loss": 30.504056,
+  "total_epochs_trained": 35,
+  "sample_counts": {
+    "train": 1705,
+    "val": 369,
+    "test": 371,
+    "total": 2445
+  },
+  "date_ranges": {
+    "train": "2017-01-11 to 2023-11-15",
+    "val": "2023-11-16 to 2025-05-08",
+    "test": "2025-05-09 to 2026-10-29",
+    "inference": "2026-10-30"
+  },
+  "validation_metrics": {
+    "close_rmse": 62.635013,
+    "close_r2": -3.6212,
+    "return_rmse": 0.04099,
+    "return_dir_acc_pct": 54.2,
+    "cls_accuracy": 0.4715,
+    "cls_macro_f1": 0.2136
+  },
+  "test_metrics": {
+    "close_rmse": 140.988082,
+    "close_r2": -33.9938,
+    "return_rmse": 0.03158,
+    "return_dir_acc_pct": 52.56,
+    "cls_accuracy": 0.442,
+    "cls_macro_f1": 0.2044
+  },
+  "status": "ready",
+  "ensemble_weights": {
+    "xgboost": 0.95,
+    "lstm": 0.05
+  },
+  "ensemble_metadata": {
+    "symbol": "NVDA",
+    "interval": "1d",
+    "weights": {
+      "xgboost": 0.95,
+      "lstm": 0.05
+    },
+    "bounds": [
+      0.05,
+      0.95
+    ],
+    "optimization_metric": "Validation Return MSE Minimization (Test set excluded)",
+    "validation_sample_count": 369,
+    "calculated_at": "2026-11-01T15:25:06.184518+00:00",
+    "training_data_version": "6.0",
+    "model_version": "1.0.0",
+    "xgb_model_id": "XGBoost_NVDA",
+    "lstm_model_id": "PyTorch_DualLSTM_NVDA_1d",
+    "optimization_note": "Validation MSE minimization: optimal w_xgb=0.9500, w_lstm=0.0500 (unconstrained=0.9576). Test set was strictly excluded from optimization."
+  }
+}

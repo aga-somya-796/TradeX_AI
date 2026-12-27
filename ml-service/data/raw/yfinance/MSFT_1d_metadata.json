@@ -1,0 +1,27 @@
+{
+  "symbol": "MSFT",
+  "source": "Yahoo Finance",
+  "requested_years": 10,
+  "requested_period": "10y",
+  "interval": "1d",
+  "data_frequency": "DAILY",
+  "auto_adjust": true,
+  "price_adjustment_notes": "OHLC prices are adjusted prices when auto_adjust=True.",
+  "actual_first_date": "2016-10-31",
+  "actual_last_date": "2026-10-30",
+  "actual_coverage_years": 10.0,
+  "number_of_records": 2514,
+  "columns": [
+    "Date",
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume"
+  ],
+  "validation_status": "VALID",
+  "status": "ready",
+  "warnings": [],
+  "download_timestamp": "2026-11-02T09:54:52.584299+00:00",
+  "csv_file": "MSFT_1d.csv"
+}
