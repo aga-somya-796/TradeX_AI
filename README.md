@@ -1,6 +1,6 @@
 # TradeX AI — AI-Powered Stock Market Learning, Analysis & Paper Trading Platform
 
-> **BTech Final-Year Capstone Project**  
+> **BTech Second-Year Capstone Project**  
 > An educational, practical, and beginner-friendly financial platform combining traditional Machine Learning (**XGBoost**), Deep Learning (**PyTorch LSTM**), Generative AI (**Qwen2.5-3B-Instruct**), and zero-risk **Paper Trading**.
 
 ---
