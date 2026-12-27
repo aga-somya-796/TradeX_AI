@@ -5,6 +5,45 @@
 
 ---
 
+## 📸 Application Screenshots
+
+Explore the main TradeX AI interfaces in the order shown below. Place the corresponding PNG files in `docs/screenshots/` using these exact filenames so GitHub can render them automatically.
+
+<table>
+  <tr>
+    <td width="50%">
+      <p align="center"><b>01 · Dashboard</b></p>
+      <img src="docs/screenshots/01-dashboard.png" alt="TradeX AI dashboard" width="100%">
+    </td>
+    <td width="50%">
+      <p align="center"><b>02 · Stock Analysis</b></p>
+      <img src="docs/screenshots/02-stock-analysis.png" alt="TradeX AI stock analysis" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <p align="center"><b>03 · AI Assistant</b></p>
+      <img src="docs/screenshots/03-ai-assistant.png" alt="TradeX AI assistant" width="100%">
+    </td>
+    <td width="50%">
+      <p align="center"><b>04 · Paper Trading</b></p>
+      <img src="docs/screenshots/04-paper-trading.png" alt="TradeX AI paper trading" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <p align="center"><b>05 · Watchlist</b></p>
+      <img src="docs/screenshots/05-watchlist.png" alt="TradeX AI watchlist" width="100%">
+    </td>
+    <td width="50%">
+      <p align="center"><b>06 · Stocks Explorer</b></p>
+      <img src="docs/screenshots/06-Stocks.png" alt="TradeX AI stocks explorer" width="100%">
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 1. Project Overview & Multi-Source Architecture
 
 **TradeX AI** is designed to demystify financial markets for students and novice investors. By integrating quantitative predictive models alongside an interactive AI investment assistant, the platform bridges the gap between theoretical market concepts and real-time execution—allowing users to practice trading strategies with virtual currency before risking real capital.
